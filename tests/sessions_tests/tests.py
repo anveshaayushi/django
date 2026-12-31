@@ -1456,6 +1456,18 @@ class SessionBaseTests(SimpleTestCase):
         await self.session.adelete_test_cookie()
         self.assertIs(await self.session.ahas_key(self.session.TEST_COOKIE_NAME), False)
 
+    def test_delete_test_cookie_modifies_session(self):
+        self.session.set_test_cookie()
+        self.session.modified = False
+        self.session.delete_test_cookie()
+        self.assertIs(self.session.modified, True)
+
+    async def test_adelete_test_cookie_modifies_session(self):
+        await self.session.aset_test_cookie()
+        self.session.modified = False
+        await self.session.adelete_test_cookie()
+        self.assertIs(self.session.modified, True)
+
     def test_is_empty(self):
         self.assertIs(self.session.is_empty(), True)
 
